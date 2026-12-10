@@ -1,10 +1,17 @@
 # News. Entries are sorted by date when the site is built, so add new ones
 # anywhere. The five most recent show by default; older ones sit
 # under an "Earlier" fold. Each entry: date (any short form, such as 2026,
-# June 2026, or 2026-06-15), text, and an optional link.
+# June 2026, or 2026-06-15), text, and an optional link. An entry can also
+# have a photo: put the file in docs/images/news/ and add an image line with
+# its path, plus image_alt, a short description for screen readers.
 #
 # One rule of this file format: if the text contains a colon, put the whole
 # thing in double quotes.
+
+- date: December 2026
+  text: Center for Genomic Medicine Holiday Party!
+  image: images/news/cgm-holiday-party-2026.jpg
+  image_alt: Three lab members in a photo booth at the 2026 Center for Genomic Medicine holiday party
 
 - date: September 2026
   text: Raghu is awarded the Howard M. Goodman Fellowship by Mass General Brigham.
