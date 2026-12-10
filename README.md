@@ -44,7 +44,7 @@ under the repository's Actions tab.
 - New paper: add an entry at the top of `data/publications.yaml` with title, authors, journal, year, pmid, and doi. Add `selected: true` to feature it.
 - New lab member: add an entry under `current:` in `data/people.yaml` and put their headshot at `docs/images/people/<name>.jpg`. Crop it first with `python3 headshot.py photo.jpg docs/images/people/<name>.jpg`.
 - Someone leaves: move their entry to `alumni:` with `role` and `now` fields. Alumni are sorted alphabetically by last name.
-- News: add an entry to `data/news.yaml` with a date like `June 2026`, the text, and an optional link.
+- News: add an entry to `data/news.yaml` with a date like `June 2026`, the text, and an optional link. To show a photo with it, put the file in `docs/images/news/` and add `image: images/news/<file>.jpg` and `image_alt:` (a short description) to the entry.
 - Any text or journal name containing a colon must be in double quotes in the YAML files.
 
 ## Design notes

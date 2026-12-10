@@ -236,6 +236,17 @@ def news_item(n):
     text = rich(n["text"])
     if n.get("link"):
         text += f' <a class="more" href="{esc(n["link"])}">Read more</a>'
+    # Optional photo: shown small under the text; clicking it opens the full
+    # picture. The file lives in docs/images/news/.
+    if n.get("image"):
+        if (SITE / n["image"]).exists():
+            alt = n.get("image_alt", "")
+            text += (
+                f'\n  <a class="news-photo" href="{esc(n["image"])}">'
+                f'<img src="{esc(n["image"])}" alt="{esc(alt)}" loading="lazy"></a>'
+            )
+        else:
+            MISSING.append(n["image"])
     return (
         '<li class="news-item">\n'
         f'  <span class="news-date">{esc(n["date"])}</span>\n'
@@ -351,10 +362,11 @@ def main():
     if leftover:
         sys.exit(f"Template has fields with no content: {leftover}")
 
-    # Links that leave the site (other websites, and files such as the CV PDF)
+    # Links that leave the page (other websites, files such as the CV PDF, and
+    # full-size news photos)
     # open in a new tab; links within the page (#research and so on) do not.
     page = re.sub(
-        r'<a (class="[^"]*" )?href="((?:https?://|files/)[^"]*)"',
+        r'<a (class="[^"]*" )?href="((?:https?://|files/|images/news/)[^"]*)"',
         lambda m: f'<a {m.group(1) or ""}href="{m.group(2)}" target="_blank" rel="noopener"',
         page,
     )

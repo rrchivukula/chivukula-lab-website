@@ -197,6 +197,11 @@ main > section.hero { padding-top: 0; }
 .news:last-child .news-item:last-child { border-bottom: 1px solid var(--rule); }
 .news-date { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .news-text .more { white-space: nowrap; }
+/* Optional photo on a news item: a small thumbnail of fixed height, so the
+   page does not jump when it loads. Clicking opens the full picture. */
+.news-photo { display: block; width: fit-content; margin-top: 0.6rem; }
+.news-photo img { height: 13rem; width: auto; border-radius: 2px; }
+.news-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .news-older { margin-top: 0.5rem; }
 .news-older summary {
   cursor: pointer;
