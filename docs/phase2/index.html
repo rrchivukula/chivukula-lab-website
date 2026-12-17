@@ -34,8 +34,22 @@
  #out{display:none;margin:16px 0 0}
  #out textarea{width:100%;height:150px;font-family:Menlo,Consolas,monospace;font-size:12px;padding:8px;border:1px solid #999}
  #out p{font-size:13px;color:#444;margin:6px 0 0}
+ #gate{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:50}
+ #gate .gbox{text-align:center;max-width:320px}
+ #gate h2{font-size:19px;margin:0 0 6px}
+ #gate p{font-size:13px;color:#555;margin:0 0 14px}
+ #gate input{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #bbb;border-radius:4px;width:100%;box-sizing:border-box}
+ #gate button{margin-top:10px;width:100%}
+ #gerr{color:#b00;min-height:18px;margin:10px 0 0;font-size:13px}
 </style></head><body>
-<div class="wrap">
+<div id="gate"><div class="gbox">
+ <h2>CGM / NSI Phase II</h2>
+ <p>Enter the password you were given.</p>
+ <input id="pw" type="password" autocomplete="off" placeholder="Password">
+ <button id="go" type="button" class="primary">Open</button>
+ <p id="gerr"></p>
+</div></div>
+<div class="wrap" id="app" hidden>
  <h1>CGM / NSI Phase II: re-ranking</h1>
  <p class="sub">Score every candidate, then press Email my scores. The three already marked 1 are the likely interviews; change them if you disagree. Pachitariu and Stringer are scored once, as a single unit. Nothing is sent anywhere by this page.</p>
  <div class="who"><label for="nm">Your name</label><input id="nm" placeholder="e.g. Chivukula" autocomplete="off"></div>
@@ -48,18 +62,21 @@
  <button id="copy" type="button">Copy my scores</button>
  <button id="dl" type="button">Download</button>
  <button id="clr" type="button">Clear</button></span></div>
-<script id="rows" type="application/json">[{"id": "13", "label": "1", "name": "Bryan Traynor", "sub": "associate professor or higher \u00b7 computational \u00b7 likely interview?", "pre": 1}, {"id": "29", "label": "2", "name": "Donghoon Lee", "sub": "assistant professor \u00b7 computational \u00b7 likely interview?", "pre": 1}, {"id": "17", "label": "3", "name": "Carles Boix", "sub": "postdoc \u00b7 computational \u00b7 likely interview?", "pre": 1}, {"id": "10", "label": "4", "name": "Belinda Wang", "sub": "assistant professor \u00b7 hybrid"}, {"id": "126", "label": "5", "name": "Yuancheng Ryan Lu", "sub": "postdoc \u00b7 hybrid"}, {"id": "41", "label": "6", "name": "Holt Sakai", "sub": "postdoc \u00b7 experimental"}, {"id": "70+18", "label": "7", "name": "Marius Pachitariu + Carsen Stringer", "sub": "considered as one unit \u00b7 associate professor or higher / assistant professor"}, {"id": "65", "label": "8", "name": "Lovelace \"Joe\" Luquette", "sub": "postdoc \u00b7 computational"}, {"id": "78", "label": "9", "name": "Na Sun", "sub": "other \u00b7 hybrid"}, {"id": "123", "label": "10", "name": "Yang Xie", "sub": "postdoc \u00b7 hybrid"}, {"id": "66", "label": "11", "name": "Lucy Bicks", "sub": "senior postdoc (6+ y) \u00b7 experimental"}, {"id": "12", "label": "12", "name": "Brian Joseph", "sub": "postdoc \u00b7 hybrid"}, {"id": "45", "label": "13", "name": "Jack Humphrey", "sub": "assistant professor \u00b7 computational"}]</script>
+<script id="enc" type="application/json">{"salt": "pLHCA6jf47G5Td/Jbca+lQ==", "iv": "pPy1cHRI90aFyBIK", "ct": "pZBrWaxGT48H9du8Jlkh+jse178Q27HxASTcgedua1oG9NZHMpjMJ0RNfoB0u+6MuCRjJ3dPhjXc0LzeubmkmZrIeQrf6EL5ytG8ttnxFNVN/uQY9AF6f9sbpzusq++vk4RrI4ys8epKFMu8l/Y7xx0sxYRN3CGOiblfDP8JKFecT0bqQvP3LXdIfe+D59jCL+jw1b2p3CJzA1plOHqNXHva/GmmXI/dkzLgCn5koNWNbzIJd0dwggdJwSdLGKVCakwFTdKoaS3geTmXPrLDgIxG3sKI5+PSnTAVQ6pRZ4QKtNl/Yu1Vhg3DFAEMvDuORXfB21+ZDhqN3YFIDcwlT7maqagykkYrQ1Msf3VKoI0PaXUt2yqqwKu46IE4MyzQb23ZgxnlEYxvnvJSPAV9oMfI3OUsjOpetwbvjA9DeyulDJw2R7qyEXi+/lLLC+dPYn2PVU01Q4EpC42ans8bvB8sorzgF43hwc2kTYaLTfNJEPYvVpKqc9tUQbw7hm7qTA5lB3YwPwooZh2+4PFXhZsyq17PEzxkZQuHfI2cm8M56qlQI1Jy25UiE6k8l8JCOMJOSCaBI4/JuO6bRvPVByGQoH7zlXoReZ8u4L3QX/I0yVx7IQubGon+nQFpw+4zEvVmFO1oi1WgYEBRLZ8OToelN4ZpNGxw+KJLEcYHgfgSnTAra2ppK8GiRYTvLt4URmzmSKPKH1WvXaLYcUBlzPpNHoPRSq9dG8e7pfGfLElGhGn7dyC0aU1xTDv5pinwWjoX14HHHiR66Qy2Dei7QZaYZfQgFSfVAy63RD7LHdIreodwMkdB2VeyODelYeJc+m722Gu8+F8ywtAdoVhfii4q7MuIMlSJg0b3OoB61IRIRkndWA8HA3mOwtIQhoKE+ZFFYJvFCYaOBxmWg3L2qece6T36zy8Z/7ebIwubZOfZXTl3UJn/SvLnANiAc3wN+eEkh3HZSVr0kD5McSpnqqvR0empnKP1k9epFcdDHW4NVpMucSa3olDzFX7SrZif1G1N2+yu9h1FRqvfhB7F+nY1YyJGUhpgUyarOSPsz4fIt4imFRTFmCf+JwFHZU/EMR8MUKKAWBziWRLsm1fEv/MmfBy53SGyOmHvUWrhpezQlcvksLMAzJmDpYFs4Ulk3ZB5H+ET/WbsLecpyP80DZSOaNK26XIT9+1pgGPJBYPaerH2XbFXBC95vgsMwQ4TZDe9pVjqsIOfn+czP0JctViXifT2NejptFq+iCc3WxWFmdxi72iXN5Bo33MfZDONhXNTD2SugYK3/vYHqmFeDFU7+gp0gcXcrMKIcIvfArBQgi94Fy6YkCaF6eZaWCfAOJzn5SV8PMrv6+pj7PNI1WVnCglhZKQnqdGTUX70Wet0Wns8xR31nidTOJtpYDUtFDRgRj2iVQZCfnqGFZhMAbDHGCgD7o3dDsWBvNfVQp8rTdw311/QRFUKai+EjFZ997dmpwXZTintIBpCLPDJFlquRQg+f+xXKjhu8WR0VtshTryQdYCJ++1DcAxD0iTV2uTNPCdP0zEFmXkfaZfz06OUwTGc8FSQdaQgzcYxNFEFvtChJlYu6atiUi9W7yzprceYHxOxm4QEk1komjUUtUzhvdH6LE+9F2gQ3yEyBA+UqYfhQ+lll0ZBcIc/f0mrpgWzqPp20AXWCllpTmpSCFqK/NdwDWCgoGTZCevsJuIMeSUjPPNyK1U/S+o5bUAshCVUP4bCoerNCii4ASRtG9Hvbe5F/Q==", "iter": 200000}</script>
 <script>
+var startApp;
 (function(){
  /* ---- set this to the address the scores should go to ---- */
  var SEND_TO = 'rchivukula@mgb.org';
  var SEND_CC = 'AHOFFNAGLE@mgh.harvard.edu';
  /* --------------------------------------------------------- */
- var ROWS=JSON.parse(document.getElementById('rows').textContent);
+ var ROWS=null;
  var KEY='cgmnsi_phase2_v1';
  var tb=document.getElementById('tb'), status=document.getElementById('status'), nmEl=document.getElementById('nm');
  var st={name:'',scores:{},notes:{}};
  try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ st.name=p.name||''; st.scores=p.scores||{}; st.notes=p.notes||{}; } } }catch(e){}
+ startApp=function(rows){
+  ROWS=rows;
  ROWS.forEach(function(r){ if(r.pre && !(r.id in st.scores)) st.scores[r.id]=r.pre; });
  ROWS.forEach(function(r){
   var tr=document.createElement('tr'); if(r.id.indexOf('+')>0) tr.className='pair';
@@ -138,5 +155,33 @@
   save();
  });
  save();
+ };
 })();
-</script></body></html>
+</script><script>
+(function(){
+ var E=JSON.parse(document.getElementById('enc').textContent);
+ var gate=document.getElementById('gate'), app=document.getElementById('app');
+ var pw=document.getElementById('pw'), go=document.getElementById('go'), err=document.getElementById('gerr');
+ function b64(s){var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a;}
+ function open_(){
+  err.textContent='Checking\u2026'; go.disabled=true;
+  var enc=new TextEncoder();
+  crypto.subtle.importKey('raw', enc.encode(pw.value), 'PBKDF2', false, ['deriveKey'])
+   .then(function(k){ return crypto.subtle.deriveKey(
+      {name:'PBKDF2', salt:b64(E.salt), iterations:E.iter, hash:'SHA-256'},
+      k, {name:'AES-GCM', length:256}, false, ['decrypt']); })
+   .then(function(k){ return crypto.subtle.decrypt({name:'AES-GCM', iv:b64(E.iv)}, k, b64(E.ct)); })
+   .then(function(buf){
+      var rows=JSON.parse(new TextDecoder().decode(buf));
+      try{ sessionStorage.setItem('cgmnsi_pw', pw.value); }catch(e){}
+      gate.remove(); app.hidden=false; startApp(rows);
+   })
+   .catch(function(){ err.textContent='That password is not right.'; go.disabled=false; pw.value=''; pw.focus(); });
+ }
+ go.addEventListener('click', open_);
+ pw.addEventListener('keydown', function(e){ if(e.key==='Enter') open_(); });
+ var saved=null; try{ saved=sessionStorage.getItem('cgmnsi_pw'); }catch(e){}
+ if(saved){ pw.value=saved; open_(); } else { pw.focus(); }
+})();
+</script>
+</body></html>
