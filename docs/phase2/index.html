@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CGM / NSI Phase II re-ranking</title>
+<style>
+ :root{color-scheme:light}
+ *{box-sizing:border-box}
+ body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.4}
+ .wrap{max-width:1040px;margin:0 auto;padding:22px 20px 96px}
+ h1{font-size:21px;margin:0 0 4px}
+ .sub{color:#555;font-size:13px;margin:0 0 16px}
+ .who{border:1px solid #ccc;padding:10px 12px;margin:0 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ .who input{font:inherit;padding:5px 7px;border:1px solid #bbb;min-width:240px}
+ .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#333;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #ccc}
+ table{border-collapse:collapse;width:100%}
+ th,td{text-align:left;vertical-align:middle;padding:7px 6px;border-bottom:1px solid #e3e3e3}
+ th{font-size:12px;color:#444;border-bottom:1px solid #999;white-space:nowrap}
+ tr.pair td{background:#f5f5f5}
+ td.pos{width:42px;color:#555;font-size:13px}
+ td.nm{font-weight:bold}
+ td.nm span{display:block;font-weight:normal;color:#555;font-size:12px;margin-top:1px}
+ .opts{display:flex;gap:3px}
+ .opts label{cursor:pointer}
+ .opts input{position:absolute;opacity:0;pointer-events:none}
+ .opts span{display:inline-block;width:30px;text-align:center;padding:5px 0;border:1px solid #bbb;font-size:14px;background:#fff}
+ .opts input:checked + span{background:#333;color:#fff;border-color:#333;font-weight:bold}
+ .opts input:focus-visible + span{outline:2px solid #000;outline-offset:1px}
+ td.note input{font:inherit;font-size:13px;padding:4px 6px;border:1px solid #ccc;width:100%}
+ .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #999;padding:9px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap}
+ button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid #333;background:#fff;cursor:pointer}
+ button:hover{background:#f0f0f0}
+ button.primary{background:#222;color:#fff}
+ button.primary:hover{background:#000}
+ #out{display:none;margin:16px 0 0}
+ #out textarea{width:100%;height:150px;font-family:Menlo,Consolas,monospace;font-size:12px;padding:8px;border:1px solid #999}
+ #out p{font-size:13px;color:#444;margin:6px 0 0}
+</style></head><body>
+<div class="wrap">
+ <h1>CGM / NSI Phase II: re-ranking</h1>
+ <p class="sub">Score every candidate, then press Email my scores. Pachitariu and Stringer are scored once, as a single unit. Nothing is sent anywhere by this page.</p>
+ <div class="who"><label for="nm">Your name</label><input id="nm" placeholder="e.g. Chivukula" autocomplete="off"></div>
+ <div class="legend"><span><b>1</b> must interview</span><span><b>2</b> strong yes</span><span><b>3</b> lean yes</span><span><b>4</b> lean no</span><span><b>5</b> do not interview</span></div>
+ <table><thead><tr><th>#</th><th>Candidate</th><th>Score</th><th>Note (optional)</th></tr></thead><tbody id="tb"></tbody></table>
+ <div id="out"><textarea id="ta" readonly></textarea><p id="hint"></p></div>
+</div>
+<div class="bar"><span id="status">0 of 27 scored</span>
+ <span><button id="mail" class="primary" type="button">Email my scores</button>
+ <button id="copy" type="button">Copy my scores</button>
+ <button id="dl" type="button">Download</button>
+ <button id="clr" type="button">Clear</button></span></div>
+<script id="rows" type="application/json">[{"id": "13", "label": "1", "name": "Bryan Traynor", "sub": "associate professor or higher \u00b7 computational"}, {"id": "29", "label": "2", "name": "Donghoon Lee", "sub": "assistant professor \u00b7 computational"}, {"id": "17", "label": "3", "name": "Carles Boix", "sub": "postdoc \u00b7 computational"}, {"id": "10", "label": "4", "name": "Belinda Wang", "sub": "assistant professor \u00b7 hybrid"}, {"id": "126", "label": "5", "name": "Yuancheng Ryan Lu", "sub": "postdoc \u00b7 hybrid"}, {"id": "41", "label": "6", "name": "Holt Sakai", "sub": "postdoc \u00b7 experimental"}, {"id": "65", "label": "7", "name": "Lovelace \"Joe\" Luquette", "sub": "postdoc \u00b7 computational"}, {"id": "70+18", "label": "8", "name": "Marius Pachitariu + Carsen Stringer", "sub": "considered as one unit \u00b7 associate professor or higher / assistant professor"}, {"id": "78", "label": "9", "name": "Na Sun", "sub": "other \u00b7 hybrid"}, {"id": "36", "label": "10", "name": "Hagen Tilgner", "sub": "associate professor or higher \u00b7 hybrid"}, {"id": "124", "label": "11", "name": "Yang Yang", "sub": "associate professor or higher \u00b7 experimental"}, {"id": "123", "label": "12", "name": "Yang Xie", "sub": "postdoc \u00b7 hybrid"}, {"id": "66", "label": "13", "name": "Lucy Bicks", "sub": "senior postdoc (6+ y) \u00b7 experimental"}, {"id": "12", "label": "14", "name": "Brian Joseph", "sub": "postdoc \u00b7 hybrid"}, {"id": "114", "label": "15", "name": "William Nathan", "sub": "postdoc \u00b7 experimental"}, {"id": "15", "label": "16", "name": "Calwing Liao", "sub": "postdoc \u00b7 computational"}, {"id": "50", "label": "17", "name": "Jian Xiong", "sub": "postdoc \u00b7 experimental"}, {"id": "28", "label": "18", "name": "Dmitry Ter-Ovanesyan", "sub": "staff scientist \u00b7 experimental"}, {"id": "45", "label": "19", "name": "Jack Humphrey", "sub": "assistant professor \u00b7 computational"}, {"id": "112", "label": "20", "name": "Vijay Ganesh", "sub": "assistant professor \u00b7 hybrid"}, {"id": "71", "label": "21", "name": "Masahiro Kanai", "sub": "instructor or research faculty \u00b7 computational"}, {"id": "69", "label": "22", "name": "Maria Catarina Lima Da Silva", "sub": "assistant professor \u00b7 experimental"}, {"id": "33", "label": "23", "name": "Garam Kim", "sub": "postdoc \u00b7 hybrid"}, {"id": "96", "label": "24", "name": "Simone Sun", "sub": "postdoc \u00b7 experimental"}, {"id": "121", "label": "25", "name": "Xilin Jiang", "sub": "instructor or research faculty \u00b7 computational"}, {"id": "59", "label": "26", "name": "Kutay Deniz Atabay", "sub": "senior postdoc (6+ y) \u00b7 experimental"}, {"id": "4", "label": "27", "name": "Albert Lin", "sub": "postdoc \u00b7 hybrid"}]</script>
+<script>
+(function(){
+ /* ---- set this to the address the scores should go to ---- */
+ var SEND_TO = 'rchivukula@mgb.org';
+ /* --------------------------------------------------------- */
+ var ROWS=JSON.parse(document.getElementById('rows').textContent);
+ var KEY='cgmnsi_phase2_v1';
+ var tb=document.getElementById('tb'), status=document.getElementById('status'), nmEl=document.getElementById('nm');
+ var st={name:'',scores:{},notes:{}};
+ try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ st.name=p.name||''; st.scores=p.scores||{}; st.notes=p.notes||{}; } } }catch(e){}
+ ROWS.forEach(function(r){
+  var tr=document.createElement('tr'); if(r.id.indexOf('+')>0) tr.className='pair';
+  var td=document.createElement('td'); td.className='pos'; td.textContent=r.label; tr.appendChild(td);
+  td=document.createElement('td'); td.className='nm'; td.textContent=r.name;
+  var sp=document.createElement('span'); sp.textContent=r.sub; td.appendChild(sp); tr.appendChild(td);
+  td=document.createElement('td'); var d=document.createElement('div'); d.className='opts';
+  [1,2,3,4,5].forEach(function(v){
+   var lab=document.createElement('label'), inp=document.createElement('input');
+   inp.type='radio'; inp.name='s_'+r.id; inp.value=v;
+   if(String(st.scores[r.id])===String(v)) inp.checked=true;
+   inp.addEventListener('change',function(){ st.scores[r.id]=v; save(); });
+   var s2=document.createElement('span'); s2.textContent=v;
+   lab.appendChild(inp); lab.appendChild(s2); d.appendChild(lab);
+  });
+  td.appendChild(d); tr.appendChild(td);
+  td=document.createElement('td'); td.className='note';
+  var ni=document.createElement('input'); ni.type='text'; ni.setAttribute('aria-label','Note for '+r.name);
+  ni.value=st.notes[r.id]||'';
+  ni.addEventListener('input',function(){ st.notes[r.id]=ni.value; save(); });
+  td.appendChild(ni); tr.appendChild(td);
+  tb.appendChild(tr);
+ });
+ nmEl.value=st.name;
+ nmEl.addEventListener('input',function(){ st.name=nmEl.value; save(); });
+ function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+  var n=ROWS.filter(function(r){return st.scores[r.id];}).length;
+  status.textContent=n+' of '+ROWS.length+' scored'+(n===ROWS.length?', complete':'');
+ }
+ function payload(){
+  var line=ROWS.map(function(r){ return st.scores[r.id]||'-'; }).join(',');
+  var out='CGM-NSI Phase II re-ranking\nReviewer: '+(st.name||'(no name given)')+'\nOrder: '+ROWS.map(function(r){return r.label;}).join(',')+'\nScores: '+line;
+  var notes=ROWS.filter(function(r){ return (st.notes[r.id]||'').trim(); });
+  if(notes.length){ out+='\nNotes:'; notes.forEach(function(r){ out+='\n  '+r.label+' '+r.name+': '+st.notes[r.id].trim(); }); }
+  return out;
+ }
+ document.getElementById('copy').addEventListener('click',function(){
+  var text=payload(), out=document.getElementById('out'), ta=document.getElementById('ta');
+  out.style.display='block'; ta.value=text; ta.scrollIntoView({block:'nearest'});
+  function fell(){ ta.removeAttribute('readonly'); ta.focus(); ta.select(); ta.setAttribute('readonly','');
+    document.getElementById('hint').textContent='Copy the text above and paste it into your reply.'; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(function(){
+    document.getElementById('hint').textContent='Copied. Paste it into your reply. The same text is shown above.';
+   }).catch(fell);
+  } else fell();
+ });
+ document.getElementById('mail').addEventListener('click',function(){
+  var text=payload();
+  var subject='CGM/NSI Phase II scores - '+(st.name||'reviewer');
+  var href='mailto:'+encodeURIComponent(SEND_TO)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+  var out=document.getElementById('out'), ta=document.getElementById('ta'), hint=document.getElementById('hint');
+  if(href.length>1900){
+   out.style.display='block'; ta.value=text;
+   hint.textContent='Your notes make this too long to put in a mail link. Copy the text above into an email instead.';
+   ta.scrollIntoView({block:'nearest'}); return;
+  }
+  out.style.display='block'; ta.value=text;
+  hint.textContent='Your mail program should open with this message ready to send. If nothing happened, copy the text above into an email instead.';
+  window.location.href=href;
+ });
+ document.getElementById('dl').addEventListener('click',function(){
+  var blob=new Blob([payload()],{type:'text/plain'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='phase2-scores-'+((st.name||'reviewer').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase())+'.txt';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+ });
+ document.getElementById('clr').addEventListener('click',function(){
+  if(!confirm('Clear your scores and notes?')) return;
+  st={name:nmEl.value,scores:{},notes:{}};
+  tb.querySelectorAll('input[type=radio]').forEach(function(i){i.checked=false;});
+  tb.querySelectorAll('.note input').forEach(function(i){i.value='';});
+  document.getElementById('out').style.display='none';
+  save();
+ });
+ save();
+})();
+</script></body></html>
