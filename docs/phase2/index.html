@@ -53,6 +53,7 @@
 (function(){
  /* ---- set this to the address the scores should go to ---- */
  var SEND_TO = 'rchivukula@mgb.org';
+ var SEND_CC = 'AHOFFNAGLE@mgh.harvard.edu';
  /* --------------------------------------------------------- */
  var ROWS=JSON.parse(document.getElementById('rows').textContent);
  var KEY='cgmnsi_phase2_v1';
@@ -109,7 +110,7 @@
  document.getElementById('mail').addEventListener('click',function(){
   var text=payload();
   var subject='CGM/NSI Phase II scores - '+(st.name||'reviewer');
-  var href='mailto:'+encodeURIComponent(SEND_TO)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+  var href='mailto:'+encodeURIComponent(SEND_TO)+'?cc='+encodeURIComponent(SEND_CC)+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
   var out=document.getElementById('out'), ta=document.getElementById('ta'), hint=document.getElementById('hint');
   if(href.length>1900){
    out.style.display='block'; ta.value=text;
